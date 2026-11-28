@@ -12,6 +12,7 @@ directory with a `SKILL.md` and optional `references/` and `templates/` files.
 | `privacy-audit` | Audits whether an application's legal documents reflect its actual data practices. Read-only, evidence-based, with GDPR and multi-jurisdiction support. |
 | `rust` | Applies a rigorous Rust engineering and security baseline to implementation, review, async, crypto, auth, dependencies and CI. |
 | `versioning` | Defines and audits semantic versioning, release tags, CHANGELOG rules, pre-1.0 policy, monorepo alignment and release checklists. |
+| `web-i18n` | Framework-agnostic internationalization: separate locale catalogs, extract hardcoded strings, interpolation, plurals, formatting, RTL, accessibility and audit workflow. |
 
 ---
 
@@ -69,7 +70,8 @@ Copy one or more skills into the global OpenCode skills directory:
 git clone https://github.com/alexis900/opencode-skills.git
 mkdir -p ~/.config/opencode/skills
 cp -r opencode-skills/appsec-web opencode-skills/dba-secure \
-  opencode-skills/privacy-audit opencode-skills/rust ~/.config/opencode/skills/
+  opencode-skills/privacy-audit opencode-skills/rust \
+  opencode-skills/versioning opencode-skills/web-i18n ~/.config/opencode/skills/
 ```
 
 Or clone the collection inside the skills directory. OpenCode discovers nested `SKILL.md` files in
@@ -81,7 +83,7 @@ git clone https://github.com/alexis900/opencode-skills.git \
 ```
 
 Each skill ID is its directory name (`appsec-web`, `dba-secure`, `privacy-audit`, `rust`,
-`versioning`). Load one explicitly with `@appsec-web` or `@dba-secure`, or let OpenCode load it when
+`versioning`, `web-i18n`). Load one explicitly with `@appsec-web` or `@dba-secure`, or let OpenCode load it when
 a request matches its description.
 
 ### Safety
