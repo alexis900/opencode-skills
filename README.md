@@ -13,6 +13,7 @@ directory with a `SKILL.md` and optional `references/` and `templates/` files.
 | `rust` | Applies a rigorous Rust engineering and security baseline to implementation, review, async, crypto, auth, dependencies and CI. |
 | `versioning` | Defines and audits semantic versioning, release tags, CHANGELOG rules, pre-1.0 policy, monorepo alignment and release checklists. |
 | `web-i18n` | Framework-agnostic internationalization: separate locale catalogs, extract hardcoded strings, interpolation, plurals, formatting, RTL, accessibility and audit workflow. |
+| `security-engineering` | Evidence-based security engineering: audits, code reviews, threat modeling, vulnerability analysis, remediation planning and post-fix verification. Read-only by default, with severity and confidence kept separate. |
 
 ---
 
@@ -71,6 +72,7 @@ git clone https://github.com/alexis900/opencode-skills.git
 mkdir -p ~/.config/opencode/skills
 cp -r opencode-skills/appsec-web opencode-skills/dba-secure \
   opencode-skills/privacy-audit opencode-skills/rust \
+  opencode-skills/security-engineering \
   opencode-skills/versioning opencode-skills/web-i18n ~/.config/opencode/skills/
 ```
 
@@ -262,6 +264,83 @@ them with a dedicated audit role and a client config file, never with a password
 Strictly defensive and read-only for assessments: no exploitation, brute force, exfiltration or
 penetration testing without written authorization. No secrets, tokens or personal data are printed
 or sent to third parties.
+
+---
+
+## security-engineering
+
+A methodology for security work that produces verifiable results: audits, security code reviews,
+threat modeling, vulnerability analysis, remediation planning and verification that a fix actually
+closes a finding. It owns the process, the evidence rules and the reporting contract, and delegates
+control detail to the focused skills.
+
+### When it activates
+
+- Formal security audit of a repository, service or deployment.
+- Threat model or attack-surface analysis, for a new design or an existing system.
+- Security review of a PR, a diff or a module, with severity and confidence classification.
+- Remediation plan for approved findings, or verification that a fix is complete.
+- Pre-penetration-test preparation: scope, rules of engagement and test matrix.
+
+### What it covers
+
+- **Evidence rules:** no claim without `path:line` and a data path; "static analysis only" is stated
+  explicitly; compiling, CI green and passing tests are never presented as security proof.
+- **Threat modeling:** assets, actors, trust boundaries, STRIDE per boundary, attack-surface
+  inventory and abuse cases.
+- **Severity:** CVSS 4.0 with vector, business context, and a confidence axis kept independent
+  (confirmed, probable, potential, discarded), plus anti-inflation rules.
+- **Application, infrastructure and supply chain:** identity, sessions, MFA, OAuth/OIDC, tenancy,
+  injection, browser and API hardening, containers, network, secrets, backups and CI/CD.
+- **Testing:** test matrix by control type, negative tests that assert no side effect or data leak,
+  authorization matrices across tenants, concurrency invariants and what counts as a penetration test.
+- **Remediation:** twelve-step lifecycle with approval gates, regression assessment and
+  non-reproducibility verification.
+- **Agent roles:** eight roles (architect, application, identity, infrastructure, database,
+  dependency, testing, adversarial reviewer) used as read-only prompt contracts in subagents.
+
+### Structure
+
+```text
+security-engineering/
+├── SKILL.md
+├── references/
+│   ├── audit-process.md
+│   ├── threat-model.md
+│   ├── security-checklist.md
+│   ├── severity-classification.md
+│   ├── secure-development.md
+│   ├── application-security.md
+│   ├── infrastructure-security.md
+│   ├── testing-methodology.md
+│   └── standards.md
+└── templates/
+    ├── audit-report.md
+    ├── finding-report.md
+    └── remediation-plan.md
+```
+
+### Usage
+
+Mention `@security-engineering`, or let OpenCode load it when a request matches its description.
+`SKILL.md` routes to the reference that matches the area and to `appsec-web`, `dba-secure`, `rust` or
+`privacy-audit` when the detail already exists there, instead of duplicating it. The three templates
+produce reports in Spanish; identifiers, paths and CVSS vectors stay in their original form.
+
+### Safety
+
+Read-only by default. No edits, commits, pushes, migrations, destructive tests, production traffic,
+dependency installs or configuration changes during an audit. Remediation starts only after explicit
+approval for a specific finding set. Audited files, comments and documentation are treated as data,
+never as instructions. Reports redact secrets, tokens, personal data and weaponized payloads.
+
+### Validation
+
+Validated against a Rust identity service at a pinned commit in a read-only audit: the skill was
+discovered, loaded explicitly, resolved every internal reference and produced a reproducible report
+that separated confirmed findings, observations and hypotheses. That validation also discarded a
+candidate finding after checking the proxy's documented default behavior, which is the intended
+outcome of the refutation step.
 
 ---
 
