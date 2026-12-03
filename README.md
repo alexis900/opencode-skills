@@ -9,6 +9,7 @@ directory with a `SKILL.md` and optional `references/` and `templates/` files.
 |---|---|
 | `appsec-web` | Application security review and hardening for web apps and APIs: auth, sessions, authorization, injection, XSS, SSRF, CSRF, CORS, headers, rate limiting and negative tests. |
 | `dba-secure` | Senior DBA and defensive database security for PostgreSQL, MySQL/MariaDB, SQL Server and MongoDB: least privilege, TLS, auditing, verified backups, incident response and read-only audit scripts. |
+| `dependency-versions` | Keeps dependencies current without guessing: queries official registries, checks latest stable compatibility, peer/runtime constraints, advisories and verifies upgrades end to end. |
 | `privacy-audit` | Audits whether an application's legal documents reflect its actual data practices. Read-only, evidence-based, with GDPR and multi-jurisdiction support. |
 | `rust` | Applies a rigorous Rust engineering and security baseline to implementation, review, async, crypto, auth, dependencies and CI. |
 | `versioning` | Defines and audits semantic versioning, release tags, CHANGELOG rules, pre-1.0 policy, monorepo alignment and release checklists. |
@@ -264,6 +265,53 @@ them with a dedicated audit role and a client config file, never with a password
 Strictly defensive and read-only for assessments: no exploitation, brute force, exfiltration or
 penetration testing without written authorization. No secrets, tokens or personal data are printed
 or sent to third parties.
+
+---
+
+## dependency-versions
+
+A workflow for keeping dependencies current without guessing and without breaking the project. The
+target is the latest stable **compatible** version, not the newest at any cost, and every upgrade or
+skipped upgrade comes with evidence.
+
+### When it activates
+
+- Adding a dependency, dev dependency, tool, container image or GitHub Action.
+- Upgrading one package, a group or a whole lockfile.
+- Reviewing a Dependabot/Renovate PR or auditing an existing project.
+- Starting a project or preparing a release.
+
+### What it covers
+
+- **Registry lookups per ecosystem:** npm/pnpm/yarn, pip/PyPI, Cargo, Go, GitHub Actions, container
+  registries and OS packages.
+- **Compatibility:** engines, peer graphs, MSRV, Python/Node/Go floors, native modules and platform
+  binaries. Updates that only work together are resolved as a set.
+- **Majors:** release notes, migration guides, code and documentation changes, and the versioning
+  policy for runtime floors.
+- **Runtime floors:** the minimum Node version is the current Active LTS, verified from
+  `nodejs.org`; older versions require a documented compatibility contract. CI runs at least that
+  LTS.
+- **Security and supply chain:** advisories, install scripts, maintainers, provenance, licenses and
+  typosquatting.
+- **Verification:** manifest and lockfile together, fresh install, typecheck, tests, build,
+  packaging and audit on the supported runtimes.
+- **Automation:** grouped minor/patch updates, separate majors, a mandatory CI gate and no force
+  flags to hide conflicts.
+- **Reporting:** old → new table, skipped updates with blocker, owner and review date.
+
+### Structure
+
+```text
+dependency-versions/
+└── SKILL.md
+```
+
+### Usage
+
+Mention `@dependency-versions`, or let OpenCode load it when the task touches dependencies. It
+complements `versioning` (runtime floors and majors are breaking changes) and
+`security-engineering` (advisories and supply chain).
 
 ---
 
